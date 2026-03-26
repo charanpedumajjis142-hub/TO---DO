@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>To-Do</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-top">
+        <h1 class="logo">tasks<span>.</span></h1>
+        <div class="stats">
+          <span id="doneCount">0</span> / <span id="totalCount">0</span> done
+        </div>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    </header>
+
+    <!-- Add Task Form -->
+    <section class="add-section">
+      <div class="input-row">
+        <input type="text" id="taskInput" class="task-input" placeholder="Add a new task…" maxlength="120" />
+        <button class="add-btn" id="addBtn">+</button>
+      </div>
+      <div class="meta-row">
+        <input type="date" id="dueDateInput" class="meta-input" />
+        <select id="priorityInput" class="meta-input">
+          <option value="none">No priority</option>
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Search & Filter -->
+    <section class="controls">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search tasks…" />
+      <div class="filter-tabs">
+        <button class="tab active" data-filter="all">All</button>
+        <button class="tab" data-filter="active">Active</button>
+        <button class="tab" data-filter="completed">Done</button>
+        <button class="tab" data-filter="high">🔴 High</button>
+        <button class="tab" data-filter="medium">🟡 Med</button>
+        <button class="tab" data-filter="low">🟢 Low</button>
+      </div>
+    </section>
+
+    <!-- Task List -->
+    <main class="task-list" id="taskList">
+      <p class="empty-msg" id="emptyMsg">No tasks yet. Add one above ↑</p>
+    </main>
+
+    <footer class="footer">
+      <button class="clear-btn" id="clearCompleted">Clear completed</button>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
